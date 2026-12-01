@@ -55,6 +55,7 @@ if (false === $optionModel instanceof OptionModelInterface) {
                     $block,
                     'Loki_FieldComponents::form/field/button-group/option.phtml',
                     [
+                        'inherit_css_classes' => true,
                         'option_index' => $subOptionIndex,
                         'option' => $subOption,
                     ]
@@ -66,6 +67,7 @@ if (false === $optionModel instanceof OptionModelInterface) {
             $block,
             'Loki_FieldComponents::form/field/button-group/option.phtml',
             [
+                'inherit_css_classes' => true,
                 'option' => $option,
                 'option_index' => $optionIndex,
             ]

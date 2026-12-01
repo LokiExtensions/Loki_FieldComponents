@@ -52,7 +52,7 @@ $additionalClasses[] = 'field-type-'.$fieldTypeManager->getFieldTypeFromViewMode
     <?= /* @noEscape */ $templateRenderer->html(
         $block,
         'Loki_FieldComponents::form/field/label.phtml',
-        ['alias' => 'label']
+        ['alias' => 'label', 'inherit_css_classes' => true]
     ) ?>
     <?php endif; ?>
 
@@ -77,6 +77,7 @@ $additionalClasses[] = 'field-type-'.$fieldTypeManager->getFieldTypeFromViewMode
                     'Loki_FieldComponents::utils/help.phtml',
                     [
                         'alias' => 'help',
+                        'inherit_css_classes' => true,
                         'help_text' => $viewModel->getHelpText(),
                     ]
                 ) ?>
