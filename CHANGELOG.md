@@ -5,8 +5,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [2.2.55] - 02 December 2026
 ### Fixed
-- Field sub-templates (label, help, options, input prefix) opt in to `inherit_css_classes`, so they keep using the `css_classes` of the field block now that `loki/magento2-base` no longer copies `css_classes` to child blocks
+- Field sub-templates (label, help, options, input prefix) keep using the `css_classes` of the field block, now that `loki/magento2-base` no longer copies `css_classes` to child blocks
 
 ## [2.2.54] - 23 November 2026
 ### Fixed
