@@ -6,6 +6,7 @@ use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\ObjectManager;
 use Magento\Framework\Component\ComponentRegistrar;
 use Magento\Framework\Module\ModuleList;
+use Magento\Store\Model\ScopeInterface;
 use PHPUnit\Framework\TestCase;
 
 class ModuleTest extends TestCase
@@ -27,6 +28,6 @@ class ModuleTest extends TestCase
     public function testDefaultUseRequiredBlock(): void
     {
         $scopeConfig = ObjectManager::getInstance()->get(ScopeConfigInterface::class);
-        $this->assertSame('1', (string)$scopeConfig->getValue('loki_field_components/fields/use_required_block'));
+        $this->assertSame('1', (string)$scopeConfig->getValue('loki_field_components/fields/use_required_block', ScopeInterface::SCOPE_STORE));
     }
 }
