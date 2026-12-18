@@ -8,12 +8,16 @@ use Magento\Framework\View\Element\Template;
 
 ?>
 <script>
+    // Survives re-renders of components by the server, so errors stay hidden for fields the visitor has not touched
+    window.LokiTouched = window.LokiTouched || {ids: new Set(), all: false};
+
     const LokiFieldComponentType = {
         ...LokiComponentType,
         fieldName: '',
         fieldValue: null,
         disabled: false,
         submitted: false,
+        touched: false,
         required: false,
         requiredErrorMessage: false,
         validators: [],
@@ -66,6 +70,28 @@ use Magento\Framework\View\Element\Template;
                 document.dispatchEvent(new CustomEvent('loki-components.component.update'));
             })
         },
+        initTouched() {
+            this.touched = window.LokiTouched.all || window.LokiTouched.ids.has(this.id);
+            this.$el.addEventListener('focusout', () => this.markTouched());
+        },
+        markTouched() {
+            window.LokiTouched.ids.add(this.id);
+            this.touched = true;
+        },
+        markAllTouched() {
+            window.LokiTouched.all = true;
+            this.touched = true;
+        },
+        isHoldingBackErrors() {
+            return this.required && !this.touched && this.isEmpty();
+        },
+        visibleMessages() {
+            if (this.isHoldingBackErrors()) {
+                return this.messages.filter(message => message.type !== 'error');
+            }
+
+            return this.messages;
+        },
         setValid(valid) {
             this.valid = valid;
             document.dispatchEvent(new CustomEvent('loki-components.component.update'));
@@ -78,11 +104,11 @@ use Magento\Framework\View\Element\Template;
             return this.valid && this.isSubmitted();
         },
         isAriaInvalid() {
-            if (this.messages.filter(message => message.type === 'error').length > 0) {
+            if (this.visibleMessages().filter(message => message.type === 'error').length > 0) {
                 return true;
             }
 
-            return !this.valid && this.submitted;
+            return !this.valid && this.submitted && !this.isHoldingBackErrors();
         },
         isSubmitted() {
             return this.submitted || this.ajax;
