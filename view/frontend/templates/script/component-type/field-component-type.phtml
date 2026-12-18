@@ -71,8 +71,8 @@ use Magento\Framework\View\Element\Template;
             })
         },
         initTouched() {
-            this.touched = window.LokiTouched.all || window.LokiTouched.ids.has(this.id);
-            this.$el.addEventListener('focusout', () => this.markTouched());
+            // Typing counts as well, because the change event (and its validation) comes before focusout
+            ['input', 'focusout'].forEach(eventName => this.$el.addEventListener(eventName, () => this.markTouched()));
         },
         markTouched() {
             window.LokiTouched.ids.add(this.id);
@@ -82,8 +82,12 @@ use Magento\Framework\View\Element\Template;
             window.LokiTouched.all = true;
             this.touched = true;
         },
+        isTouched() {
+            // Looked up when needed, because the ID is not yet known while the component is initializing
+            return this.touched || window.LokiTouched.all || window.LokiTouched.ids.has(this.id);
+        },
         isHoldingBackErrors() {
-            return this.required && !this.touched && this.isEmpty();
+            return this.required && !this.isTouched() && this.isEmpty();
         },
         visibleMessages() {
             if (this.isHoldingBackErrors()) {
