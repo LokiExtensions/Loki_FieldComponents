@@ -232,7 +232,7 @@ class FieldRenderingTest extends TestCase
         $this->assertStringNotContainsString('for="loki-field-components-test-radio-field"', $html);
         $this->assertMatchesRegularExpression('/<span[^>]*>\s*Test radio/', $html);
         $this->assertStringContainsString('id="loki-field-components-test-radio-field-red"', $html);
-        $this->assertMatchesRegularExpression('/role="radiogroup"\s+aria-label="Test radio"/', $html);
+        $this->assertMatchesRegularExpression('/role="radiogroup"\s+aria-label="Test(?:&#x20;| )radio"/', $html);
         $this->assertDoesNotMatchRegularExpression('/<input[^>]+type="radio"[^>]+aria-label=/', $html);
         $this->assertMatchesRegularExpression('/<input[^>]+value="red"[^>]* checked[ >]/', $html);
         $this->assertMatchesRegularExpression('/<input[^>]+ disabled[^>]+value="black"/', $html);
