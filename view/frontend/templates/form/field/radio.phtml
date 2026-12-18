@@ -29,6 +29,10 @@ if (false === $optionModel instanceof OptionModelInterface) {
 <div
     class="<?= /* @noEscape */ $css('grid grid-cols-1 md:grid-cols-2 py-2') ?>"
     role="radiogroup"
+    aria-label="<?= $escaper->escapeHtmlAttr((string)__($viewModel->getFieldLabel())) ?>"
+    aria-errormessage="<?= $escaper->escapeHtmlAttr($viewModel->getElementId() . '-messages') ?>"
+    <?= /* @noEscape */ $viewModel->isRequired() ? 'aria-required="true"' : '' ?>
+    <?= /* @noEscape */ $viewModel->isDisabled() ? 'aria-disabled="true"' : '' ?>
     :aria-invalid="isAriaInvalid"
     :data-valid="isValid"
     data-type="field"

@@ -33,6 +33,7 @@ $optionId = $viewModel->getFieldId() . '-' . preg_replace('/[^a-z0-9_-]+/', '-',
         class="<?= /* @noEscape */ $css('form-radio', 'input') ?>"
         <?= /* @noEscape */ $viewModel->getFieldAttributesAsString([
             'type' => 'radio',
+            'aria-label' => false,
             'id' => $optionId,
             'value' => $optionValue,
             'disabled' => $disabled,
