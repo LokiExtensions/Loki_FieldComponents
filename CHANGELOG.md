@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0] - 18 December 2026
+### Added
+- Required-field errors are held back for empty fields the visitor has not touched yet. A field counts as touched on input and on focus-out.
+
+### Fixed
+- Radio groups and radio options now have their own accessible names.
+- The validation touched state is looked up lazily, and typing counts as touched.
+- Store scope is always passed when reading configuration values.
+
 ## [2.2.55] - 02 December 2026
 ### Fixed
 - Field sub-templates (label, help, options, input prefix) keep using the `css_classes` of the field block, now that `loki/magento2-base` no longer copies `css_classes` to child blocks
